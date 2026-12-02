@@ -1,0 +1,80 @@
+{
+  "id": "postyard",
+  "name": "Postyard",
+  "description": "Read a Postyard mailbox and write reply drafts a person reviews. Draft-only by default.",
+  "version": "0.1.0",
+  "categories": ["inbox-collaboration"],
+  "activation": { "onStartup": true },
+  "contracts": {
+    "tools": [
+      "postyard_status",
+      "postyard_list_mailboxes",
+      "postyard_list_conversations",
+      "postyard_get_conversation",
+      "postyard_get_message",
+      "postyard_create_draft",
+      "postyard_create_reply_draft",
+      "postyard_mark_handled",
+      "postyard_send_draft"
+    ]
+  },
+  "toolMetadata": {
+    "postyard_send_draft": { "optional": true }
+  },
+  "configContracts": {
+    "secretInputs": {
+      "paths": [{ "path": "apiKey", "expected": "string", "ownerKind": "capability" }]
+    },
+    "dangerousFlags": [{ "path": "enableSend", "equals": true }]
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "Postyard API key",
+      "help": "A key with the read_draft preset, limited to the domains this agent may use. The API can also limit a key to single mailboxes.",
+      "sensitive": true
+    },
+    "enableSend": {
+      "label": "Allow sending drafts",
+      "help": "Also needs a read_draft_send key and postyard_send_draft in the agent's tool allowlist.",
+      "advanced": true
+    },
+    "baseUrl": { "label": "API URL", "advanced": true },
+    "inbound.agentId": {
+      "label": "Agent for new mail",
+      "help": "Starts a turn of this agent for each new message. Use a restricted agent."
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "$defs": {
+      "secretRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string", "enum": ["env", "file", "exec", "store"] },
+          "provider": { "type": "string" },
+          "id": { "type": "string" }
+        },
+        "required": ["source", "provider", "id"]
+      }
+    },
+    "properties": {
+      "apiKey": {
+        "anyOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/secretRef" }]
+      },
+      "baseUrl": { "type": "string", "default": "https://api.postyard.dev" },
+      "enableSend": { "type": "boolean", "default": false },
+      "inbound": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agentId": { "type": "string", "minLength": 1 },
+          "mailboxIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+          "pollSeconds": { "type": "integer", "minimum": 30, "default": 60 }
+        },
+        "required": ["agentId"]
+      }
+    }
+  }
+}

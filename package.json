@@ -1,0 +1,46 @@
+{
+  "name": "@postyard-mail/openclaw-postyard",
+  "version": "0.1.0",
+  "description": "Read a Postyard mailbox and write reply drafts a person reviews. Draft-only by default.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/openclaw-plugin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/openclaw-plugin.git"
+  },
+  "keywords": ["openclaw", "openclaw-plugin", "email", "mailbox", "drafts"],
+  "engines": {
+    "node": ">=24.22.1 <25 || >=26.12.1"
+  },
+  "files": ["dist", "openclaw.plugin.json", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test src/*.test.ts",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md"
+  },
+  "dependencies": {
+    "typebox": "1.4.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.12"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "openclaw": "2026.11.12",
+    "typescript": "7.0.2"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.11.12",
+      "minGatewayVersion": "2026.11.12"
+    },
+    "build": {
+      "openclawVersion": "2026.11.12",
+      "pluginSdkVersion": "2026.11.12"
+    }
+  }
+}
