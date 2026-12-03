@@ -14,7 +14,7 @@
   "engines": {
     "node": ">=24.22.1 <25 || >=26.12.1"
   },
-  "files": ["dist", "openclaw.plugin.json", "README.md", "LICENSE"],
+  "files": ["dist", "assets", "openclaw.plugin.json", "README.md", "LICENSE"],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
